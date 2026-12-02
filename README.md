@@ -149,68 +149,11 @@ In DVE:
 ●	Confirm that count resets to 0000 immediately whenever rst = 1, independent of clk.
 
 The waveform should agree with the state transition table.
-```
-Time=0 rst=1 clk=0 en=0 | count=0000 (0)
-Time=5 rst=1 clk=1 en=0 | count=0000 (0)
-Time=7 rst=0 clk=1 en=0 | count=0000 (0)
-Time=10 rst=0 clk=0 en=0 | count=0000 (0)
-Time=15 rst=0 clk=1 en=0 | count=0000 (0)
-Time=20 rst=0 clk=0 en=1 | count=0000 (0)
-Time=25 rst=0 clk=1 en=1 | count=0001 (1)
-Time=30 rst=0 clk=0 en=1 | count=0001 (1)
-Time=35 rst=0 clk=1 en=1 | count=0010 (2)
-Time=40 rst=0 clk=0 en=1 | count=0010 (2)
-Time=45 rst=0 clk=1 en=1 | count=0011 (3)
-Time=50 rst=0 clk=0 en=1 | count=0011 (3)
-Time=55 rst=0 clk=1 en=1 | count=0100 (4)
-Time=60 rst=0 clk=0 en=1 | count=0100 (4)
-Time=65 rst=0 clk=1 en=1 | count=0101 (5)
-Time=70 rst=0 clk=0 en=1 | count=0101 (5)
-Time=75 rst=0 clk=1 en=1 | count=0110 (6)
-Time=80 rst=0 clk=0 en=1 | count=0110 (6)
-Time=85 rst=0 clk=1 en=1 | count=0111 (7)
-Time=90 rst=0 clk=0 en=1 | count=0111 (7)
-Time=95 rst=0 clk=1 en=1 | count=1000 (8)
-Time=100 rst=0 clk=0 en=1 | count=1000 (8)
-Time=105 rst=0 clk=1 en=1 | count=1001 (9)
-Time=110 rst=0 clk=0 en=1 | count=1001 (9)
-Time=115 rst=0 clk=1 en=1 | count=1010 (10)
-Time=120 rst=0 clk=0 en=1 | count=1010 (10)
-Time=125 rst=0 clk=1 en=1 | count=1011 (11)
-Time=130 rst=0 clk=0 en=1 | count=1011 (11)
-Time=135 rst=0 clk=1 en=1 | count=1100 (12)
-Time=140 rst=0 clk=0 en=1 | count=1100 (12)
-Time=145 rst=0 clk=1 en=1 | count=1101 (13)
-Time=150 rst=0 clk=0 en=1 | count=1101 (13)
-Time=155 rst=0 clk=1 en=1 | count=1110 (14)
-Time=160 rst=0 clk=0 en=1 | count=1110 (14)
-Time=165 rst=0 clk=1 en=1 | count=1111 (15)
-Time=170 rst=0 clk=0 en=1 | count=1111 (15)
-Time=175 rst=0 clk=1 en=1 | count=0000 (0)
-Time=180 rst=0 clk=0 en=1 | count=0000 (0)
-Time=185 rst=0 clk=1 en=1 | count=0001 (1)
-Time=190 rst=0 clk=0 en=1 | count=0001 (1)
-Time=195 rst=0 clk=1 en=1 | count=0010 (2)
-Time=200 rst=0 clk=0 en=0 | count=0010 (2)
-Time=205 rst=0 clk=1 en=0 | count=0010 (2)
-Time=210 rst=0 clk=0 en=0 | count=0010 (2)
-Time=215 rst=0 clk=1 en=0 | count=0010 (2)
-Time=220 rst=1 clk=0 en=0 | count=0000 (0)
-Time=225 rst=1 clk=1 en=0 | count=0000 (0)
-Time=230 rst=0 clk=0 en=1 | count=0000 (0)
-Time=235 rst=0 clk=1 en=1 | count=0001 (1)
-Time=240 rst=0 clk=0 en=1 | count=0001 (1)
-Time=245 rst=0 clk=1 en=1 | count=0010 (2)
-Time=250 rst=0 clk=0 en=1 | count=0010 (2)
-Time=255 rst=0 clk=1 en=1 | count=0011 (3)
-Time=260 rst=0 clk=0 en=1 | count=0011 (3)
-Time=265 rst=0 clk=1 en=1 | count=0100 (4)
-Time=270 rst=0 clk=0 en=1 | count=0100 (4)
-Time=275 rst=0 clk=1 en=1 | count=0101 (5)
-$finish called from file "tb7.v", line 48.
-$finish at simulation time 280
-           V C S   S i m u l a t i o n   R e p o r t
-```
+<img width="870" height="760" alt="Screenshot 2026-12-02 110328" src="https://github.com/user-attachments/assets/ae585fc2-1e66-4e3c-b22b-edca16f5b592" />
+
+
+<img width="696" height="532" alt="image" src="https://github.com/user-attachments/assets/c31914f1-5330-4a47-8020-d9ddea18aa72" />
+
 
 ## Expected Result
 
