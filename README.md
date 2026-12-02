@@ -19,10 +19,81 @@ else if (en) count <= count + 1;   // increments, wraps 1111 -> 0000
 else count <= count;                // holds present value
 
 ## Design / RTL Program
+```verilog
+module up_counter (
+    input  wire       clk,    // clock
+    input  wire       rst,    // asynchronous active-high reset
+    input  wire       en,     // count enable
+    output reg  [3:0] count   // 4-bit count output
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            count <= 4'b0000;
+        else if (en)
+            count <= count + 1'b1;   // increment, wraps 1111 -> 0000
+        else
+            count <= count;          // hold
+    end
+endmodule
+```
 
 
 
 ## Testbench Program
+// gedit tb7.v
+
+```verilog
+module tb7;
+    reg  clk, rst, en;
+    wire [3:0] count;
+
+    // Instantiate the up-counter
+    up_counter uut (
+        .clk(clk),
+        .rst(rst),
+        .en(en),
+        .count(count)
+    );
+
+    // ---- Clock generation: 10 time-unit period ----
+    initial clk = 0;
+    always #5 clk = ~clk;
+
+    initial begin
+        // ---- VCD dump setup ----
+        $dumpfile("up_counter.vcd");   // name of the VCD file to be generated
+        $dumpvars(0, tb7);             // dump all signals in this testbench hierarchy
+
+        $monitor("Time=%0t rst=%b clk=%b en=%b | count=%b (%0d)",
+                 $time, rst, clk, en, count, count);
+
+        // ---- Apply asynchronous reset ----
+        rst = 1; en = 0;
+        #7 rst = 0;
+
+        // ---- Disable counting: count should hold at 0 ----
+        @(negedge clk);
+        @(negedge clk);
+
+        // ---- Enable counting and let it run past overflow ----
+        en = 1;
+        repeat (18) @(negedge clk);   // 18 clocks: 4-bit count wraps around once
+
+        // ---- Disable again and confirm the count holds ----
+        en = 0;
+        @(negedge clk);
+        @(negedge clk);
+
+        // ---- Apply reset again mid-simulation ----
+        rst = 1;
+        @(negedge clk);
+        rst = 0; en = 1;
+        repeat (3) @(negedge clk);
+
+        #20 $finish;
+    end
+endmodule
+```
 
 
 
@@ -78,6 +149,68 @@ In DVE:
 ●	Confirm that count resets to 0000 immediately whenever rst = 1, independent of clk.
 
 The waveform should agree with the state transition table.
+```
+Time=0 rst=1 clk=0 en=0 | count=0000 (0)
+Time=5 rst=1 clk=1 en=0 | count=0000 (0)
+Time=7 rst=0 clk=1 en=0 | count=0000 (0)
+Time=10 rst=0 clk=0 en=0 | count=0000 (0)
+Time=15 rst=0 clk=1 en=0 | count=0000 (0)
+Time=20 rst=0 clk=0 en=1 | count=0000 (0)
+Time=25 rst=0 clk=1 en=1 | count=0001 (1)
+Time=30 rst=0 clk=0 en=1 | count=0001 (1)
+Time=35 rst=0 clk=1 en=1 | count=0010 (2)
+Time=40 rst=0 clk=0 en=1 | count=0010 (2)
+Time=45 rst=0 clk=1 en=1 | count=0011 (3)
+Time=50 rst=0 clk=0 en=1 | count=0011 (3)
+Time=55 rst=0 clk=1 en=1 | count=0100 (4)
+Time=60 rst=0 clk=0 en=1 | count=0100 (4)
+Time=65 rst=0 clk=1 en=1 | count=0101 (5)
+Time=70 rst=0 clk=0 en=1 | count=0101 (5)
+Time=75 rst=0 clk=1 en=1 | count=0110 (6)
+Time=80 rst=0 clk=0 en=1 | count=0110 (6)
+Time=85 rst=0 clk=1 en=1 | count=0111 (7)
+Time=90 rst=0 clk=0 en=1 | count=0111 (7)
+Time=95 rst=0 clk=1 en=1 | count=1000 (8)
+Time=100 rst=0 clk=0 en=1 | count=1000 (8)
+Time=105 rst=0 clk=1 en=1 | count=1001 (9)
+Time=110 rst=0 clk=0 en=1 | count=1001 (9)
+Time=115 rst=0 clk=1 en=1 | count=1010 (10)
+Time=120 rst=0 clk=0 en=1 | count=1010 (10)
+Time=125 rst=0 clk=1 en=1 | count=1011 (11)
+Time=130 rst=0 clk=0 en=1 | count=1011 (11)
+Time=135 rst=0 clk=1 en=1 | count=1100 (12)
+Time=140 rst=0 clk=0 en=1 | count=1100 (12)
+Time=145 rst=0 clk=1 en=1 | count=1101 (13)
+Time=150 rst=0 clk=0 en=1 | count=1101 (13)
+Time=155 rst=0 clk=1 en=1 | count=1110 (14)
+Time=160 rst=0 clk=0 en=1 | count=1110 (14)
+Time=165 rst=0 clk=1 en=1 | count=1111 (15)
+Time=170 rst=0 clk=0 en=1 | count=1111 (15)
+Time=175 rst=0 clk=1 en=1 | count=0000 (0)
+Time=180 rst=0 clk=0 en=1 | count=0000 (0)
+Time=185 rst=0 clk=1 en=1 | count=0001 (1)
+Time=190 rst=0 clk=0 en=1 | count=0001 (1)
+Time=195 rst=0 clk=1 en=1 | count=0010 (2)
+Time=200 rst=0 clk=0 en=0 | count=0010 (2)
+Time=205 rst=0 clk=1 en=0 | count=0010 (2)
+Time=210 rst=0 clk=0 en=0 | count=0010 (2)
+Time=215 rst=0 clk=1 en=0 | count=0010 (2)
+Time=220 rst=1 clk=0 en=0 | count=0000 (0)
+Time=225 rst=1 clk=1 en=0 | count=0000 (0)
+Time=230 rst=0 clk=0 en=1 | count=0000 (0)
+Time=235 rst=0 clk=1 en=1 | count=0001 (1)
+Time=240 rst=0 clk=0 en=1 | count=0001 (1)
+Time=245 rst=0 clk=1 en=1 | count=0010 (2)
+Time=250 rst=0 clk=0 en=1 | count=0010 (2)
+Time=255 rst=0 clk=1 en=1 | count=0011 (3)
+Time=260 rst=0 clk=0 en=1 | count=0011 (3)
+Time=265 rst=0 clk=1 en=1 | count=0100 (4)
+Time=270 rst=0 clk=0 en=1 | count=0100 (4)
+Time=275 rst=0 clk=1 en=1 | count=0101 (5)
+$finish called from file "tb7.v", line 48.
+$finish at simulation time 280
+           V C S   S i m u l a t i o n   R e p o r t
+```
 
 ## Expected Result
 
